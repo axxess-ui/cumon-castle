@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5lqec88cls88"]
+
+[ext_resource type="Script" uid="uid://1605gytw53cn" path="res://scenes/hud.gd" id="1_qpvh6"]
+[ext_resource type="VideoStream" uid="uid://b8of01fxd7ynx" path="res://assets/videos/annakedwomanmanperformogv.ogv" id="3_nysna"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_qpvh6")
+
+[node name="Inventory" type="HBoxContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Control"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 312.0
+offset_top = 152.0
+offset_right = 301.745
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.470358, 0.540387)
+stream = ExtResource("3_nysna")
+autoplay = true
+paused = true
+expand = true
+loop = true

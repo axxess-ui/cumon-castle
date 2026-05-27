@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://chpox8beays88"]
+
+[ext_resource type="Script" uid="uid://b38rrym57k3ma" path="res://scenes/root.gd" id="1_jh1ax"]
+[ext_resource type="Texture2D" uid="uid://16fp14fh2sfb" path="res://assets/bg/villageroot.png" id="2_7pvxh"]
+[ext_resource type="Script" uid="uid://b4m80tgrno6ph" path="res://scenes/node_2d_dinner_door.gd" id="5_5sfjl"]
+[ext_resource type="Texture2D" uid="uid://ky40hffpqofo" path="res://assets/bg/ui/warning.png" id="6_7pvxh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sfjl"]
+size = Vector2(176.25, 31.5)
+
+[node name="Root" type="Node2D"]
+script = ExtResource("1_jh1ax")
+
+[node name="Background out" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(799.569, 334.6)
+scale = Vector2(1.13569, 0.790981)
+texture = ExtResource("2_7pvxh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-12, -15)
+scale = Vector2(1.00003, 0.747937)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(140, -274)
+scale = Vector2(1.2, 1.84)
+polygon = PackedVector2Array(85.8334, 475.543, 363.333, 467.935, 490.833, 463.587, 475.833, 526.63, 577.5, 526.087, 629.167, 515.217, 628.333, 485.869, 645, 466.848, 841.667, 471.739, 913.334, 483.696, 994, 457, 986, 467, 1015, 476, 1054, 468, 1079, 471, 1113, 482, 1136, 470, 1117.46, 635.033, 1266.62, 636.486, 1333, 447, 1149, 48, 2, 66, -125, 238, -204, 735, 1249.96, 701.157, 1242.46, 641.572, 47.5, 634.239, 61.6667, 494.565)
+
+[node name="Inicio" type="Marker2D" parent="."]
+position = Vector2(1254, 489)
+
+[node name="Client" type="Node2D" parent="."]
+position = Vector2(-16, -220)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Client"]
+custom_minimum_size = Vector2(140, 40)
+offset_top = -2.0
+offset_right = 1610.0
+offset_bottom = 158.0
+texture = ExtResource("6_7pvxh")
+draw_center = false
+region_rect = Rect2(0, 1, 414, 319)
+patch_margin_left = 130
+patch_margin_top = 160
+
+[node name="DialogLabel" type="RichTextLabel" parent="Client/NinePatchRect"]
+layout_direction = 2
+layout_mode = 0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 142.41
+offset_bottom = 41.0
+text = "Text"
+fit_content = true
+scroll_active = false
+tab_size = 3
+horizontal_alignment = 3
+vertical_alignment = 3
+justification_flags = 32
+
+[node name="Sprite2D" type="Sprite2D" parent="Client"]
+z_index = -2
+position = Vector2(1043, 428)
+rotation = 0.00239321
+scale = Vector2(0.17, 0.17)
+
+[node name="AlleyExit" type="Marker2D" parent="."]
+position = Vector2(602, 442)
+
+[node name="Node2DDinnerDoor" type="Node2D" parent="."]
+position = Vector2(676, 446)
+script = ExtResource("5_5sfjl")
+
+[node name="TransitionAreaDoor" type="Area2D" parent="Node2DDinnerDoor"]
+position = Vector2(6.10352e-05, 1.99997)
+scale = Vector2(0.401436, 0.709683)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2DDinnerDoor/TransitionAreaDoor"]
+position = Vector2(-14.9465, 2.8182)
+scale = Vector2(2.09607, 1.87666)
+shape = SubResource("RectangleShape2D_5sfjl")
+
+[connection signal="body_entered" from="Node2DDinnerDoor/TransitionAreaDoor" to="Node2DDinnerDoor/TransitionAreaDoor" method="_on_body_entered"]

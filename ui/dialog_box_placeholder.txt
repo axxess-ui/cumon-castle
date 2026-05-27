@@ -1,0 +1,1 @@
+Dialog UI placeholder. A DialogBox.tscn Control with a Label is recommended.

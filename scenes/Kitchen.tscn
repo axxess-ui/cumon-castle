@@ -1,0 +1,171 @@
+[gd_scene load_steps=14 format=3 uid="uid://beopiwyqspggk"]
+
+[ext_resource type="Script" uid="uid://bcpq06vwmppvt" path="res://scenes/kitchen.gd" id="1_cwfnw"]
+[ext_resource type="Texture2D" uid="uid://x3tl62mnsfdu" path="res://assets/bg/kitchen.png" id="2_yk5no"]
+[ext_resource type="Texture2D" uid="uid://c162jjhtayqll" path="res://assets/characters/npcChef/chefstand.png" id="3_e4uee"]
+[ext_resource type="Texture2D" uid="uid://6lijn4wtvkav" path="res://assets/items/pizzaqueimada.png" id="4_6022o"]
+[ext_resource type="Texture2D" uid="uid://cxx7ix1emxafd" path="res://assets/characters/npcChef/chefafter.png" id="5_20l34"]
+[ext_resource type="Script" uid="uid://bpft5cop766bn" path="res://scenes/pizzaqueimada.gd" id="5_dqq82"]
+[ext_resource type="Script" uid="uid://bdtl1xdv6expj" path="res://scenes/chef.gd" id="5_qnge3"]
+[ext_resource type="Texture2D" uid="uid://ky40hffpqofo" path="res://assets/bg/ui/warning.png" id="6_4fgkg"]
+[ext_resource type="Script" uid="uid://dfga3suihre5j" path="res://scenes/node_2d_exit_kitchen.gd" id="6_dqq82"]
+[ext_resource type="Texture2D" uid="uid://batuibfn3w8pm" path="res://assets/items/pizza.png" id="8_jmce5"]
+[ext_resource type="Script" uid="uid://b0gx5iaaexovb" path="res://scenes/pizza.gd" id="8_ud40p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cwfnw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yk5no"]
+size = Vector2(176.25, 31.5)
+
+[node name="Kitchen" type="Node2D"]
+script = ExtResource("1_cwfnw")
+
+[node name="Kitchen" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(581, 324)
+scale = Vector2(1.45465, 1.09861)
+texture = ExtResource("2_yk5no")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Kitchen"]
+position = Vector2(-570.584, -253.957)
+scale = Vector2(1, 0.792569)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Kitchen/StaticBody2D"]
+position = Vector2(498.5, 21.0474)
+polygon = PackedVector2Array(-137.5, 594.272, -233, 602.585, -300, 675.129, 438.991, 671.277, 391, 617.796, 366, 606.095, 324, 580.354, 260.445, 547.445, 236.385, 527.921, 206.824, 581.899, 144.266, 577.305, 87.8953, 540.554, -8.34775, 502.654, -54.5, 371.959, -70.5, 409.401, -107.799, 414.946, -38.5, 466.735, -46.5, 575.551, -118.5, 608.313, -155.053, 544.836, -295, 143, -267, 89, -180, -17, -42, -19, 358, -11, 482.729, 219.125, 541, 556, 517.104, 708.06, -343.102, 693.116, -358.532, 460.925, -358.532, 231.032)
+
+[node name="StartPositionDoor" type="Marker2D" parent="."]
+position = Vector2(644, 513)
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(-72, 0)
+script = ExtResource("5_qnge3")
+sprite_normal = ExtResource("3_e4uee")
+sprite_after_pizza = ExtResource("5_20l34")
+
+[node name="Chefstand" type="Sprite2D" parent="Node2D"]
+visible = false
+z_index = -1
+position = Vector2(543, 398)
+scale = Vector2(0.193991, 0.212067)
+texture = ExtResource("3_e4uee")
+
+[node name="Area2D" type="Area2D" parent="Node2D"]
+position = Vector2(556, 535)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D"]
+position = Vector2(0, -19)
+rotation = 3.14159
+scale = Vector2(7.95889, -1.58072)
+shape = SubResource("RectangleShape2D_cwfnw")
+
+[node name="Label" type="Label" parent="Node2D"]
+visible = false
+offset_left = 593.0
+offset_top = 593.0
+offset_right = 774.0
+offset_bottom = 662.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E]Falar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Node2D"]
+offset_left = 495.0
+offset_top = 133.0
+offset_right = 675.0
+offset_bottom = 288.0
+texture = ExtResource("6_4fgkg")
+draw_center = false
+region_rect = Rect2(-1, 1, 415, 312)
+patch_margin_left = 180
+patch_margin_top = 155
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="DialogLabel" type="RichTextLabel" parent="Node2D/NinePatchRect"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 11.0
+offset_top = 15.0
+offset_right = 154.41
+offset_bottom = 55.0
+text = "Text"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 3
+vertical_alignment = 3
+justification_flags = 32
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+z_index = -1
+position = Vector2(557, 415)
+scale = Vector2(0.18, 0.18)
+
+[node name="Node2D2" type="Node2D" parent="."]
+position = Vector2(336, 488)
+script = ExtResource("5_dqq82")
+
+[node name="Pizzaqueimada" type="Sprite2D" parent="Node2D2"]
+position = Vector2(-13, -26)
+scale = Vector2(0.167082, 0.131599)
+skew = -0.71384
+texture = ExtResource("4_6022o")
+
+[node name="Area2D" type="Area2D" parent="Node2D2"]
+position = Vector2(-2, 106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Area2D"]
+position = Vector2(-3.8147e-06, -1.00002)
+scale = Vector2(8.53058, 2.07147)
+skew = -0.368264
+shape = SubResource("RectangleShape2D_cwfnw")
+
+[node name="Node2DExitKitchen" type="Node2D" parent="."]
+script = ExtResource("6_dqq82")
+
+[node name="TransitionAreaAley" type="Area2D" parent="Node2DExitKitchen"]
+position = Vector2(808, 639)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2DExitKitchen/TransitionAreaAley"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_yk5no")
+
+[node name="Label" type="Label" parent="Node2DExitKitchen"]
+offset_left = 555.0
+offset_top = 555.0
+offset_right = 666.0
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2D3" type="Node2D" parent="."]
+position = Vector2(336, 488)
+script = ExtResource("8_ud40p")
+
+[node name="Pizza" type="Sprite2D" parent="Node2D3"]
+position = Vector2(-13, -26)
+scale = Vector2(0.167082, 0.131599)
+skew = -0.71384
+texture = ExtResource("8_jmce5")
+
+[node name="Area2D" type="Area2D" parent="Node2D3"]
+position = Vector2(-2, 106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D3/Area2D"]
+position = Vector2(-3.8147e-06, -1.00002)
+scale = Vector2(8.53058, 2.07147)
+skew = -0.368264
+shape = SubResource("RectangleShape2D_cwfnw")
+
+[connection signal="body_entered" from="Node2DExitKitchen/TransitionAreaAley" to="Node2DExitKitchen/TransitionAreaAley" method="_on_body_entered"]

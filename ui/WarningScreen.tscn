@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3ig72c771hpj"]
+
+[ext_resource type="Script" uid="uid://0qd3ioyexu2w" path="res://ui/warning_screen.gd" id="1_4rtc6"]
+[ext_resource type="Texture2D" uid="uid://ky40hffpqofo" path="res://assets/bg/ui/warning.png" id="2_lh0qh"]
+[ext_resource type="Texture2D" uid="uid://ppojcdwuenmy" path="res://assets/bg/ui/warning - Copia.png" id="3_tuxd8"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_tuxd8"]
+
+[node name="WarningScreen" type="CanvasLayer"]
+script = ExtResource("1_4rtc6")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_right = 39.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(793, 340)
+scale = Vector2(3.89735, 2.12731)
+texture = ExtResource("2_lh0qh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(814, 325)
+scale = Vector2(1.24437, 1.4989)
+texture = ExtResource("3_tuxd8")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+offset_left = 759.0
+offset_top = 544.0
+offset_right = 759.0
+offset_bottom = 544.0
+scale = Vector2(0.919585, 0.963477)
+texture = SubResource("CanvasTexture_tuxd8")
+draw_center = false
+region_rect = Rect2(343.95, 99.5, 624, 209)
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogLabel" type="RichTextLabel" parent="NinePatchRect"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 12.0
+offset_top = -2.0
+offset_right = 155.41
+offset_bottom = 38.0
+text = "[E] "
+fit_content = true
+scroll_active = false
+justification_flags = 32
+metadata/_edit_use_anchors_ = true

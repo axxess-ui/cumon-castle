@@ -1,0 +1,440 @@
+[gd_scene load_steps=18 format=3 uid="uid://0bxgkueuomjd"]
+
+[ext_resource type="Script" uid="uid://cv4fimtudaoux" path="res://scripts/Player.gd" id="1_cw2d6"]
+[ext_resource type="Texture2D" uid="uid://d02gkubhs24xv" path="res://assets/characters/player/walking/tronco.png" id="2_khinc"]
+[ext_resource type="Texture2D" uid="uid://cisviwve7e5fe" path="res://assets/characters/player/walking/cabeca.png" id="3_bruh7"]
+[ext_resource type="Texture2D" uid="uid://bwcecciwmnyvd" path="res://assets/characters/player/walking/pernadireita.png" id="4_6eyey"]
+[ext_resource type="Texture2D" uid="uid://gyg7aln7nspc" path="res://assets/characters/player/walking/pernaesquerda.png" id="5_d3wef"]
+[ext_resource type="Texture2D" uid="uid://cdm0i035kn6h2" path="res://assets/characters/player/walking/bracos.png" id="6_o4126"]
+[ext_resource type="Texture2D" uid="uid://bbxhncn15lf7c" path="res://assets/characters/player/sttoped.png" id="7_lkdrv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p7iby"]
+radius = 153.0
+height = 1010.0
+
+[sub_resource type="Animation" id="Animation_j287u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerIdle:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5sfjl"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerIdle:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 0.9, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.007, 1.007), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kycxp"]
+resource_name = "walk"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Bone2D tronco:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333334),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-359.37, -385.07)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Bone2D3 pernad:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.03333, 2.26667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-330.81, -30), Vector2(-330.81, -30), Vector2(-330.81, -30)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Bone2D3 pernad:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.03333, 2.26667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-1.22697, -0.724312, -1.22697]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/Bone2D4 pernae:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Bone2D4 pernae:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0333333, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.280998, -0.223402]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Skeleton2D/Bone2D2 cabeca:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0593837, 1.019),
+"transitions": PackedFloat32Array(1, 1.1487),
+"update": 0,
+"values": [0.141372, 0.0471239]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Skeleton2D/Bone2D5 bracos/Escapula/Bone2D braco es:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0666667, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.221657, 1.28456]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Skeleton2D/Bone2D5 bracos/Escapula/Bone2D2 braco di:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Skeleton2D/Bone2D5 bracos/Escapula/Bone2D2 braco di:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0666667, 1.16667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.387463, -0.221657]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j287u"]
+_data = {
+&"RESET": SubResource("Animation_j287u"),
+&"idle": SubResource("Animation_5sfjl"),
+&"walk": SubResource("Animation_kycxp")
+}
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_0rnld"]
+tip_nodepath = NodePath("Bone2D3 pernad")
+ccdik_data_chain_length = 2
+joint_data/0/bone_index = 9
+joint_data/0/bone2d_node = NodePath("Bone2D4 pernae/Perna/ankle")
+joint_data/0/rotate_from_joint = true
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = 3.429
+joint_data/0/constraint_angle_max = 78.857
+joint_data/0/constraint_angle_invert = false
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 10
+joint_data/1/bone2d_node = NodePath("Bone2D4 pernae/Perna/ankle/pe")
+joint_data/1/rotate_from_joint = true
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 11.429
+joint_data/1/constraint_angle_max = -26.286
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_srp4u"]
+enabled = false
+tip_nodepath = NodePath("Bone2D3 pernad")
+ccdik_data_chain_length = 2
+joint_data/0/bone_index = 5
+joint_data/0/bone2d_node = NodePath("Bone2D3 pernad/Perna/ankle")
+joint_data/0/rotate_from_joint = true
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = 0.0
+joint_data/0/constraint_angle_max = 360.0
+joint_data/0/constraint_angle_invert = false
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 6
+joint_data/1/bone2d_node = NodePath("Bone2D3 pernad/Perna/ankle/pe")
+joint_data/1/rotate_from_joint = true
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 0.0
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = false
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_jfpux"]
+enabled = false
+tip_nodepath = NodePath("Bone2D5 bracos")
+ccdik_data_chain_length = 2
+joint_data/0/bone_index = 14
+joint_data/0/bone2d_node = NodePath("Bone2D5 bracos/Escapula/Bone2D braco es/antebraco")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = false
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 16
+joint_data/1/bone2d_node = NodePath("Bone2D5 bracos/Escapula/Bone2D2 braco di/antebraco")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = false
+joint_data/1/editor_draw_gizmo = true
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_61ith"]
+modification_count = 3
+modifications/0 = SubResource("SkeletonModification2DCCDIK_0rnld")
+modifications/1 = SubResource("SkeletonModification2DCCDIK_srp4u")
+modifications/2 = SubResource("SkeletonModification2DCCDIK_jfpux")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_cw2d6"]
+polygon = PackedVector2Array(-994.168, 235.189, -962.607, -632.069, -725.9, -1322.94, -852.144, -1881.51, -504.974, -2146.1, -31.5608, -2160.79, 142.024, -2028.5, 126.244, -1572.82, 331.389, -1396.43, 741.681, -132.294, 757.461, 102.895, 568.096, 235.189, 410.291, 308.685, 473.413, 1249.44, 725.9, 1425.83, 568.096, 1690.42, -31.5608, 1734.52, -552.315, 1734.52, -757.461, 1381.73, -331.389, 1308.24, -441.852, 808.461)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_cw2d6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, 376)
+scale = Vector2(0.551468, 0.114243)
+shape = SubResource("CapsuleShape2D_p7iby")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_j287u")
+}
+
+[node name="Skeleton2D" type="Skeleton2D" parent="."]
+position = Vector2(100.001, -15.7896)
+rotation = -0.0366156
+modification_stack = SubResource("SkeletonModificationStack2D_61ith")
+
+[node name="Bone2D tronco" type="Bone2D" parent="Skeleton2D"]
+position = Vector2(-359.37, -385.07)
+rotation = 1.61587
+scale = Vector2(0.999971, 0.999971)
+rest = Transform2D(-0.0536079, 0.998562, -0.998562, -0.0536079, -347, -382)
+
+[node name="Bone2D" type="Bone2D" parent="Skeleton2D/Bone2D tronco"]
+position = Vector2(255.934, -26.758)
+rotation = 2.17944
+rest = Transform2D(-0.571755, 0.820424, -0.820424, -0.571755, 255.934, -26.758)
+auto_calculate_length_and_angle = false
+length = 99.031
+bone_angle = 228.657
+
+[node name="Polygon2D" type="Polygon2D" parent="Skeleton2D/Bone2D tronco"]
+position = Vector2(-161.701, 220.158)
+rotation = 4.54778
+texture = ExtResource("2_khinc")
+skeleton = NodePath("../..")
+polygon = PackedVector2Array(288, 320, 408, 240, 536, 304, 488, 704, 360, 760, 248, 736)
+uv = PackedVector2Array(288, 320, 408, 240, 536, 304, 488, 704, 360, 760, 248, 736)
+bones = ["Bone2D tronco", PackedFloat32Array(1, 1, 1, 0, 0, 0), "Bone2D tronco/Bone2D", PackedFloat32Array(0, 0, 0, 1, 1, 1), "Bone2D2 cabeca", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D3 pernad", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D4 pernae", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D braco es", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D braco es/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0)]
+
+[node name="Bone2D2 cabeca" type="Bone2D" parent="Skeleton2D"]
+position = Vector2(-239.834, -325.871)
+rotation = 0.135219
+scale = Vector2(0.999831, 0.999831)
+rest = Transform2D(-0.999493, 0.0318272, -0.0318272, -0.999493, -347, -382)
+auto_calculate_length_and_angle = false
+length = 135.811
+bone_angle = -272.433
+
+[node name="Polygon2D" type="Polygon2D" parent="Skeleton2D/Bone2D2 cabeca"]
+position = Vector2(198.256, 240.356)
+rotation = 3.07399
+texture = ExtResource("3_bruh7")
+skeleton = NodePath("../..")
+polygon = PackedVector2Array(384, 304, 296, 328, 176, 160, 328, 48, 496, 112, 472, 240)
+uv = PackedVector2Array(384, 304, 296, 328, 176, 160, 328, 48, 496, 112, 472, 240)
+bones = ["Bone2D tronco", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D tronco/Bone2D", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D2 cabeca", PackedFloat32Array(1, 1, 1, 1, 1, 1), "Bone2D3 pernad", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D4 pernae", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D braco es", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D braco es/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di", PackedFloat32Array(0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0)]
+
+[node name="Bone2D3 pernad" type="Bone2D" parent="Skeleton2D"]
+position = Vector2(-330.81, -30)
+rotation = -1.22697
+scale = Vector2(0.999873, 0.999873)
+rest = Transform2D(0.554918, -0.831905, 0.831905, 0.554918, -331, -29)
+auto_calculate_length_and_angle = false
+length = 227.973
+bone_angle = -64.866
+
+[node name="Perna" type="Bone2D" parent="Skeleton2D/Bone2D3 pernad"]
+position = Vector2(-27.4472, 39.9456)
+rotation = 1.27029
+rest = Transform2D(0.296004, 0.955187, -0.955187, 0.296004, -27.4472, 39.9456)
+auto_calculate_length_and_angle = false
+length = 172.676
+bone_angle = 0.0
+
+[node name="ankle" type="Bone2D" parent="Skeleton2D/Bone2D3 pernad/Perna"]
+position = Vector2(43.934, 215.388)
+rotation = 0.00332772
+rest = Transform2D(0.999994, 0.00332771, -0.00332771, 0.999994, 43.934, 215.388)
+auto_calculate_length_and_angle = false
+length = 237.189
+bone_angle = 51.862
+
+[node name="pe" type="Bone2D" parent="Skeleton2D/Bone2D3 pernad/Perna/ankle"]
+position = Vector2(167.259, 155.401)
+rest = Transform2D(1, 0, 0, 1, 167.259, 155.401)
+auto_calculate_length_and_angle = false
+length = 108.162
+bone_angle = -230.897
+
+[node name="Polygon2D" type="Polygon2D" parent="Skeleton2D/Bone2D3 pernad"]
+position = Vector2(439.743, -437.086)
+rotation = 1.10082
+texture = ExtResource("4_6eyey")
+skeleton = NodePath("../..")
+polygon = PackedVector2Array(288, 600, 280, 856, 424, 1048, 368, 1120, 400, 1200, 584, 1112, 624, 1088, 464, 808, 504, 568)
+uv = PackedVector2Array(288, 600, 280, 856, 424, 1048, 368, 1120, 400, 1200, 584, 1112, 624, 1088, 464, 808, 504, 568)
+bones = ["Bone2D tronco", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D tronco/Bone2D", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D2 cabeca", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad", PackedFloat32Array(1, 0, 0, 0, 0, 0, 0, 0, 1), "Bone2D3 pernad/Perna", PackedFloat32Array(1, 1, 0, 0, 0, 0, 0, 1, 1), "Bone2D3 pernad/Perna/ankle", PackedFloat32Array(0, 1, 0, 0, 0, 0.5, 0.5, 1, 0), "Bone2D3 pernad/Perna/ankle/pe", PackedFloat32Array(0, 0, 1, 1, 1, 1, 1, 0, 0), "Bone2D4 pernae", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D braco es", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D braco es/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)]
+
+[node name="Bone2D4 pernae" type="Bone2D" parent="Skeleton2D"]
+position = Vector2(-132.018, -12.8735)
+rotation = 0.264727
+scale = Vector2(0.999832, 0.999832)
+rest = Transform2D(1, 0, 0, 1, -331, -30)
+auto_calculate_length_and_angle = false
+length = 310.919
+bone_angle = 359.57
+
+[node name="Perna" type="Bone2D" parent="Skeleton2D/Bone2D4 pernae"]
+position = Vector2(-3, 41)
+rotation = 0.0692153
+scale = Vector2(1, 1)
+rest = Transform2D(0.997606, 0.0691601, -0.0691601, 0.997606, -3, 41)
+
+[node name="ankle" type="Bone2D" parent="Skeleton2D/Bone2D4 pernae/Perna"]
+position = Vector2(-50.1426, 231.021)
+rest = Transform2D(1, 0, 0, 1, -50.1426, 231.021)
+auto_calculate_length_and_angle = false
+length = 218.757
+bone_angle = 51.862
+
+[node name="pe" type="Bone2D" parent="Skeleton2D/Bone2D4 pernae/Perna/ankle"]
+position = Vector2(20.6287, 254.182)
+rest = Transform2D(1, 0, 0, 1, 20.6287, 254.182)
+auto_calculate_length_and_angle = false
+length = 108.162
+bone_angle = -185.492
+
+[node name="Polygon2D" type="Polygon2D" parent="Skeleton2D/Bone2D4 pernae"]
+position = Vector2(-615.034, -563.141)
+rotation = -0.0673988
+texture = ExtResource("5_d3wef")
+skeleton = NodePath("../..")
+polygon = PackedVector2Array(256, 672, 272, 576, 440, 544, 520, 608, 464, 744, 408, 880, 408, 1168, 168, 1176, 160, 1088, 280, 1072, 264, 872)
+uv = PackedVector2Array(256, 672, 272, 576, 440, 544, 520, 608, 464, 744, 408, 880, 408, 1168, 168, 1176, 160, 1088, 280, 1072, 264, 872)
+bones = ["Bone2D tronco", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D tronco/Bone2D", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D2 cabeca", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna", PackedFloat32Array(1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 1, 1, 0, 0, 0.5, 1), "Bone2D4 pernae/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0), "Bone2D5 bracos", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D braco es", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D braco es/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+
+[node name="Bone2D5 bracos" type="Bone2D" parent="Skeleton2D"]
+position = Vector2(-148.018, -364.874)
+rotation = -0.00209819
+rest = Transform2D(1, 0, 0, 1, -347, -382)
+auto_calculate_length_and_angle = false
+length = 227.973
+bone_angle = 0.0
+
+[node name="Escapula" type="Bone2D" parent="Skeleton2D/Bone2D5 bracos"]
+position = Vector2(-8, 39)
+rest = Transform2D(1, 0, 0, 1, -8, 39)
+auto_calculate_length_and_angle = false
+length = 181.892
+bone_angle = 45.405
+
+[node name="Bone2D braco es" type="Bone2D" parent="Skeleton2D/Bone2D5 bracos/Escapula"]
+position = Vector2(90, 29)
+rotation = -0.127518
+scale = Vector2(0.999855, 0.999855)
+rest = Transform2D(1, 0, 0, 1, 90, 29)
+auto_calculate_length_and_angle = false
+length = 209.54
+bone_angle = 71.351
+
+[node name="antebraco" type="Bone2D" parent="Skeleton2D/Bone2D5 bracos/Escapula/Bone2D braco es"]
+position = Vector2(49, 154)
+rest = Transform2D(1, 0, 0, 1, 49, 154)
+auto_calculate_length_and_angle = false
+length = 246.45
+bone_angle = 84.324
+
+[node name="Bone2D2 braco di" type="Bone2D" parent="Skeleton2D/Bone2D5 bracos/Escapula"]
+position = Vector2(-54, 37)
+rotation = 0.342343
+scale = Vector2(0.999835, 0.999835)
+rest = Transform2D(1, 0, 0, 1, -54, 37)
+auto_calculate_length_and_angle = false
+length = 218.757
+bone_angle = -246.486
+
+[node name="antebraco" type="Bone2D" parent="Skeleton2D/Bone2D5 bracos/Escapula/Bone2D2 braco di"]
+position = Vector2(-23, 148)
+rest = Transform2D(1, 0, 0, 1, -23, 148)
+auto_calculate_length_and_angle = false
+length = 203.987
+bone_angle = 112.274
+
+[node name="Polygon2D" type="Polygon2D" parent="Skeleton2D/Bone2D5 bracos"]
+position = Vector2(-588.15, -232.938)
+rotation = -0.0516764
+texture = ExtResource("6_o4126")
+skeleton = NodePath("../..")
+polygon = PackedVector2Array(280, 320, 240, 496, 136, 680, 144, 752, 264, 768, 272, 688, 376, 544, 400, 376, 368, 288, 416, 288, 416, 424, 464, 536, 440, 728, 456, 784, 576, 776, 616, 664, 592, 480, 520, 272, 360, 240)
+uv = PackedVector2Array(280, 320, 240, 496, 136, 680, 144, 752, 264, 768, 272, 688, 376, 544, 400, 376, 368, 288, 416, 288, 416, 424, 464, 536, 440, 728, 456, 784, 576, 776, 616, 664, 592, 480, 520, 272, 360, 240)
+bones = ["Bone2D tronco", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D tronco/Bone2D", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D2 cabeca", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D3 pernad/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D4 pernae/Perna/ankle/pe", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0.5), "Bone2D5 bracos/Escapula", PackedFloat32Array(1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1), "Bone2D5 bracos/Escapula/Bone2D braco es", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0), "Bone2D5 bracos/Escapula/Bone2D braco es/antebraco", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di", PackedFloat32Array(1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D5 bracos/Escapula/Bone2D2 braco di/antebraco", PackedFloat32Array(0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+
+[node name="PlayerIdle" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-17.0002, -46.1667)
+texture = ExtResource("7_lkdrv")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+clip_children = 2
+z_index = 2
+position = Vector2(47.3956, 42.6279)
+scale = Vector2(0.300344, 0.29)
+occluder = SubResource("OccluderPolygon2D_cw2d6")

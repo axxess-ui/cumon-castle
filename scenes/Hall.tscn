@@ -1,0 +1,84 @@
+[gd_scene load_steps=5 format=3 uid="uid://o455kmyse4ml"]
+
+[ext_resource type="Script" uid="uid://dmxx62mhq5t2p" path="res://scenes/hall.gd" id="1_utfsg"]
+[ext_resource type="Script" uid="uid://64xh4dvg48vo" path="res://scenes/node_2d_hall_kitchen_entrance.gd" id="3_utfsg"]
+[ext_resource type="Script" uid="uid://cvj66iy3ljr20" path="res://scenes/node_2d_hall_entrance.gd" id="4_bals2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxl28"]
+size = Vector2(176.25, 31.5)
+
+[node name="Hall" type="Node2D"]
+script = ExtResource("1_utfsg")
+
+[node name="Aisle" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(589, 343)
+scale = Vector2(0.737873, 0.634795)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Aisle"]
+position = Vector2(-577.5, -253.622)
+scale = Vector2(1, 0.792569)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Aisle/StaticBody2D"]
+position = Vector2(431.472, -216.653)
+scale = Vector2(1.99175, 1.78691)
+polygon = PackedVector2Array(-132.872, 581.619, -173.375, 570.124, -181, 586, -205.199, 673.576, 438.991, 671.277, 319.411, 589.665, 290.48, 547.135, 262, 522, 257.692, 473.569, 240.334, 412.647, 172.829, 449.43, 135.219, 410.349, 125.348, 304.992, 35.8901, 380.462, -3.64859, 294.253, -102.977, 282.758, -104.906, 356.324, -107.799, 414.946, -133.837, 396.555, -156.981, 454.028, -129.979, 513.8, -135.766, 562.078, -142.516, 552.882, -155.053, 544.836, -295, 143, -267, 89, -180, -17, -42, -19, 358, -11, 482.729, 219.125, 541, 556, 517.104, 708.06, -343.102, 693.116, -358.532, 460.925, -358.532, 231.032)
+
+[node name="StartPositionFromEntrance" type="Marker2D" parent="."]
+position = Vector2(812, 391)
+
+[node name="StartPositionFromKitchenEntrance" type="Marker2D" parent="."]
+position = Vector2(344, 299)
+
+[node name="Node2DHallKitchenEntrance" type="Node2D" parent="."]
+position = Vector2(411, 354)
+script = ExtResource("3_utfsg")
+
+[node name="TransitionAreaHallKitchenEntrance" type="Area2D" parent="Node2DHallKitchenEntrance"]
+position = Vector2(-3, -1)
+scale = Vector2(0.612818, 0.734055)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2DHallKitchenEntrance/TransitionAreaHallKitchenEntrance"]
+position = Vector2(0, -4.08689)
+shape = SubResource("RectangleShape2D_sxl28")
+
+[node name="Label" type="Label" parent="Node2DHallKitchenEntrance"]
+offset_left = 143.0
+offset_top = 203.0
+offset_right = 254.0
+offset_bottom = 272.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2DHallEntrance" type="Node2D" parent="."]
+script = ExtResource("4_bals2")
+
+[node name="TransitionAreaHallEntrance" type="Area2D" parent="Node2DHallEntrance"]
+position = Vector2(869, 634)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2DHallEntrance/TransitionAreaHallEntrance"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_sxl28")
+
+[node name="Label" type="Label" parent="Node2DHallEntrance"]
+offset_left = 555.0
+offset_top = 555.0
+offset_right = 666.0
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Node2DHallKitchenEntrance/TransitionAreaHallKitchenEntrance" to="Node2DHallKitchenEntrance/TransitionAreaHallKitchenEntrance" method="_on_body_entered"]
+[connection signal="body_entered" from="Node2DHallEntrance/TransitionAreaHallEntrance" to="Node2DHallEntrance/TransitionAreaHallEntrance" method="_on_body_entered"]

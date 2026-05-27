@@ -1,0 +1,85 @@
+[gd_scene load_steps=5 format=3 uid="uid://dnq4mxhyoj57c"]
+
+[ext_resource type="Script" uid="uid://cr5u4q7t7kob6" path="res://scenes/entrance.gd" id="1_nuppg"]
+[ext_resource type="Script" uid="uid://s80u7s31yqmw" path="res://scenes/node_2d_hall.gd" id="3_nh8sm"]
+[ext_resource type="Script" uid="uid://del74ow4vp6x" path="res://scenes/node_2d_root.gd" id="4_7vlpb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuppg"]
+size = Vector2(176.125, 73.75)
+
+[node name="Entrance" type="Node2D"]
+script = ExtResource("1_nuppg")
+
+[node name="StartPositionFromStreet" type="Marker2D" parent="."]
+position = Vector2(194, 467)
+
+[node name="StartPositionFromHall" type="Marker2D" parent="."]
+position = Vector2(966, 421)
+
+[node name="Entrance" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(589, 278)
+scale = Vector2(0.706779, 0.643229)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Entrance"]
+position = Vector2(-577.5, -253.622)
+scale = Vector2(1, 0.792569)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Entrance/StaticBody2D"]
+position = Vector2(287.452, -664.693)
+rotation = -0.00160796
+scale = Vector2(2.34137, 2.74784)
+polygon = PackedVector2Array(-222.984, 473.281, -219.358, 546.093, -204.855, 574.647, -214.524, 619.619, 452.614, 623.189, 453.218, 603.915, 453.824, 588.924, 436.904, 558.229, 307.585, 553.232, 137.779, 559.656, 17.5245, 533.958, -108.168, 500.407, -102.977, 282.758, -104.906, 356.324, -109.377, 471.14, -128.714, 443.299, -156.981, 454.028, -192.769, 461.859, -225.401, 466.857, -293.686, 346.93, -368.5, 167.793, -295, 143, -267, 89, -180, -17, -42, -19, 358, -11, 482.729, 219.125, 541, 556, 517.104, 708.06, -343.102, 693.116, -358.532, 460.925, -358.532, 231.032)
+
+[node name="Node2DHall" type="Node2D" parent="."]
+script = ExtResource("3_nh8sm")
+
+[node name="TransitionAreaHall" type="Area2D" parent="Node2DHall"]
+position = Vector2(1184, 628)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2DHall/TransitionAreaHall"]
+position = Vector2(0.0625, -23.125)
+shape = SubResource("RectangleShape2D_nuppg")
+
+[node name="Label" type="Label" parent="Node2DHall"]
+visible = false
+offset_left = 555.0
+offset_top = 555.0
+offset_right = 666.0
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2DRoot" type="Node2D" parent="."]
+script = ExtResource("4_7vlpb")
+
+[node name="TransitionAreaRoot" type="Area2D" parent="Node2DRoot"]
+position = Vector2(19, 445)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2DRoot/TransitionAreaRoot"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_nuppg")
+
+[node name="Label" type="Label" parent="Node2DRoot"]
+visible = false
+offset_left = 555.0
+offset_top = 555.0
+offset_right = 666.0
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Node2DHall/TransitionAreaHall" to="Node2DHall/TransitionAreaHall" method="_on_body_entered"]
+[connection signal="body_entered" from="Node2DRoot/TransitionAreaRoot" to="Node2DRoot/TransitionAreaRoot" method="_on_body_entered"]

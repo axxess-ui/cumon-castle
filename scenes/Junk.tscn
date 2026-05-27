@@ -1,0 +1,165 @@
+[gd_scene load_steps=12 format=3 uid="uid://dsbhvj8ykcsca"]
+
+[ext_resource type="Script" uid="uid://cnll67gy2bka7" path="res://scenes/junk.gd" id="1_oew8p"]
+[ext_resource type="Script" uid="uid://cuho34rmlsilo" path="res://scripts/transitions/transition_area_aley.gd" id="1_poby3"]
+[ext_resource type="Texture2D" uid="uid://d2sa48mh5xgsm" path="res://assets/characters/npcMendigo/bumstanding.png" id="3_poby3"]
+[ext_resource type="Script" uid="uid://cmlvj2jtfy60w" path="res://scenes/bum.gd" id="4_ax4te"]
+[ext_resource type="Texture2D" uid="uid://v8hi0d4axxk5" path="res://assets/characters/npcMendigo/bumafter.png" id="5_dbywq"]
+[ext_resource type="Texture2D" uid="uid://ky40hffpqofo" path="res://assets/bg/ui/warning.png" id="6_35jhp"]
+[ext_resource type="Script" uid="uid://6qqnysx5qx0" path="res://scenes/valvula.gd" id="6_ga5t0"]
+[ext_resource type="Texture2D" uid="uid://b27osn2um2fws" path="res://assets/items/valvula.png" id="7_ga5t0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oew8p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_73rk8"]
+size = Vector2(176.25, 31.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35jhp"]
+
+[node name="Junk" type="Node2D"]
+script = ExtResource("1_oew8p")
+
+[node name="StartPositionFromStreet" type="Marker2D" parent="."]
+position = Vector2(574, 434)
+
+[node name="Junk" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(552, 223)
+scale = Vector2(0.745294, 0.800573)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Junk"]
+position = Vector2(-58.262, -196.714)
+scale = Vector2(0.979192, 0.744196)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Junk/StaticBody2D"]
+position = Vector2(-153.329, 36.8406)
+scale = Vector2(1.87881, 1.3535)
+polygon = PackedVector2Array(-167, 566.512, -254, 565.25, -252, 649.786, -207.217, 661.575, -62.9397, 661.575, 502.846, 661.575, 505.609, 551.909, 448.279, 487.539, 422.722, 492.307, 359.176, 452.971, 221.722, 482.771, 160.248, 478.003, 134, 436.282, 130.782, 359.05, 100.88, 361.53, 35.2408, 347.889, -33.3159, 359.05, -64.6769, 366.49, -93.2475, 401.713, -133.837, 396.555, -144, 497.118, -174.062, 524.492, -429.629, -72.7137, -267, 89, -180, -17, -42, -19, 358, -11, 482.729, 219.125, 541, 556, 517.104, 708.06, -343.102, 693.116, -358.532, 460.925, -358.532, 231.032)
+
+[node name="Bum" type="Node2D" parent="."]
+position = Vector2(-91, 33)
+script = ExtResource("4_ax4te")
+sprite_normal = ExtResource("3_poby3")
+sprite_after_pizza = ExtResource("5_dbywq")
+
+[node name="Bumstanding" type="Sprite2D" parent="Bum"]
+visible = false
+z_index = -1
+position = Vector2(547, 274)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_poby3")
+
+[node name="Area2D" type="Area2D" parent="Bum"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bum/Area2D"]
+position = Vector2(549, 376)
+rotation = 3.14159
+scale = Vector2(6.4008, -2.14218)
+shape = SubResource("RectangleShape2D_oew8p")
+
+[node name="Label" type="Label" parent="Bum"]
+visible = false
+offset_left = 555.0
+offset_top = 555.0
+offset_right = 736.0
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E]Falar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Bum"]
+custom_minimum_size = Vector2(140, 40)
+offset_left = 486.0
+offset_top = 53.0
+offset_right = 626.0
+offset_bottom = 133.0
+texture = ExtResource("6_35jhp")
+draw_center = false
+region_rect = Rect2(2.97501, 0.5, 412.025, 317.5)
+patch_margin_left = 135
+patch_margin_top = 140
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="DialogLabel" type="RichTextLabel" parent="Bum/NinePatchRect"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 144.41
+offset_bottom = 39.0
+text = "Text"
+fit_content = true
+horizontal_alignment = 3
+vertical_alignment = 3
+justification_flags = 32
+
+[node name="Sprite2D" type="Sprite2D" parent="Bum"]
+z_index = -1
+position = Vector2(538, 311)
+scale = Vector2(0.195, 0.195)
+
+[node name="Node2D" type="Node2D" parent="."]
+script = ExtResource("1_poby3")
+
+[node name="TransitionAreaAley" type="Area2D" parent="Node2D"]
+position = Vector2(310, 631)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/TransitionAreaAley"]
+position = Vector2(9, -2)
+shape = SubResource("RectangleShape2D_73rk8")
+
+[node name="Label" type="Label" parent="Node2D"]
+visible = false
+offset_left = 555.0
+offset_top = 555.0
+offset_right = 666.0
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2D2" type="Node2D" parent="."]
+position = Vector2(909, 453)
+script = ExtResource("6_ga5t0")
+
+[node name="valvula" type="Sprite2D" parent="Node2D2"]
+position = Vector2(42, 89)
+scale = Vector2(0.0903483, 0.0784023)
+texture = ExtResource("7_ga5t0")
+
+[node name="Area2D" type="Area2D" parent="Node2D2"]
+position = Vector2(-2, 106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Area2D"]
+position = Vector2(-3.8147e-06, -1.00002)
+scale = Vector2(8.53058, 2.07147)
+skew = -0.368264
+shape = SubResource("RectangleShape2D_35jhp")
+
+[node name="Label" type="Label" parent="Node2D2"]
+visible = false
+offset_left = -434.0
+offset_top = 123.0
+offset_right = -222.0
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Pegar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Node2D/TransitionAreaAley" to="Node2D/TransitionAreaAley" method="_on_body_entered"]

@@ -1,0 +1,17 @@
+Gameplay flow notes to set node properties:
+
+- npcClient:
+  * npc_name = Client
+  * gives_item = dinheiro
+  * required_item = "" (none)
+- npcChef:
+  * npc_name = Chef
+  * required_item = dinheiro
+  * gives_item = "" (but after giving valve, will spawn pizza)
+- npcMendigo:
+  * npc_name = Mendigo
+  * required_item = pizza_queimada
+  * gives_item = "" (triggers video_1 and spawns valvula)
+
+Spawning logic (GameManager.spawn_item) is simulated; to actually spawn scenes,
+replace with instancing a PackedScene of the item.

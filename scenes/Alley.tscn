@@ -1,0 +1,128 @@
+[gd_scene load_steps=8 format=3 uid="uid://cks2bq6ke0jf8"]
+
+[ext_resource type="Script" uid="uid://1o268feodt6j" path="res://scenes/alley.gd" id="1_72jqr"]
+[ext_resource type="Texture2D" uid="uid://dhsjoc1hxomtb" path="res://assets/bg/corridor.png" id="2_2nwgh"]
+[ext_resource type="Script" uid="uid://cikwij18m56s5" path="res://scenes/transition_area_aley_to_junk.gd" id="3_2nwgh"]
+[ext_resource type="Script" uid="uid://cm80jmr7qd1q1" path="res://scenes/node_alley_to_roomprincipal.gd" id="3_72jqr"]
+[ext_resource type="Texture2D" uid="uid://5rkgep8h2o6a" path="res://assets/characters/fireball/fireball.PNG" id="5_2nwgh"]
+[ext_resource type="Script" uid="uid://ctfod7vkmpy7y" path="res://scenes/node_alley_to_prison.gd" id="6_w3as0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cewah"]
+size = Vector2(209.569, 31.5)
+
+[node name="Alley" type="Node2D"]
+script = ExtResource("1_72jqr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(781, 337)
+scale = Vector2(1.13153, 0.800369)
+texture = ExtResource("2_2nwgh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
+position = Vector2(-577.5, -253.622)
+scale = Vector2(1, 0.792569)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D"]
+position = Vector2(481.974, -295.495)
+scale = Vector2(2.44876, 1.94539)
+polygon = PackedVector2Array(-229.47, 620.665, -225.798, 606.946, 13.7683, 581.118, 301.982, 606.946, 295.557, 553.676, 249.663, 466.509, 215.702, 348.671, 154.204, 348.671, -237.731, 521.392, -295, 143, -267, 89, -180, -17, -42, -19, 358, -11, 579, 220, 541, 556, 351, 640, -299, 642, -297, 464, -309, 169)
+
+[node name="StartPositionFromStreet" type="Marker2D" parent="."]
+position = Vector2(656, 413)
+
+[node name="StartPositionFromJunk" type="Marker2D" parent="."]
+position = Vector2(872, 403)
+scale = Vector2(1.01531, 1)
+
+[node name="NodeAlleyToRoot" type="Node2D" parent="."]
+position = Vector2(508, -26)
+script = ExtResource("3_72jqr")
+
+[node name="TransitionAreaAleyRoot" type="Area2D" parent="NodeAlleyToRoot"]
+position = Vector2(662, 402)
+scale = Vector2(0.541831, 0.817901)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NodeAlleyToRoot/TransitionAreaAleyRoot"]
+position = Vector2(71.9782, 17.117)
+shape = SubResource("RectangleShape2D_cewah")
+
+[node name="Label" type="Label" parent="NodeAlleyToRoot"]
+visible = false
+offset_left = 193.0
+offset_top = 601.0
+offset_right = 304.0
+offset_bottom = 670.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2AlleyToJunk" type="Node2D" parent="."]
+position = Vector2(-454, 20)
+script = ExtResource("3_2nwgh")
+
+[node name="TransitionAreaAleyToJunk" type="Area2D" parent="Node2AlleyToJunk"]
+position = Vector2(772, 625)
+scale = Vector2(1.27631, 1.65927)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2AlleyToJunk/TransitionAreaAleyToJunk"]
+position = Vector2(16.6593, -2)
+shape = SubResource("RectangleShape2D_cewah")
+
+[node name="Label" type="Label" parent="Node2AlleyToJunk"]
+visible = false
+offset_left = 1158.0
+offset_top = 555.0
+offset_right = 1269.0
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(483, 410)
+scale = Vector2(0.386029, 0.363309)
+texture = ExtResource("5_2nwgh")
+
+[node name="NodeAlleyToPrison" type="Node2D" parent="Sprite2D2"]
+position = Vector2(-1815.92, -715.644)
+scale = Vector2(2.66516, 2.85839)
+script = ExtResource("6_w3as0")
+
+[node name="TransitionAreaAleyRoot" type="Area2D" parent="Sprite2D2/NodeAlleyToPrison"]
+position = Vector2(606.515, 355.327)
+scale = Vector2(1.05478, 1.8901)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/NodeAlleyToPrison/TransitionAreaAleyRoot"]
+position = Vector2(71.9782, 17.117)
+shape = SubResource("RectangleShape2D_cewah")
+
+[node name="Label" type="Label" parent="Sprite2D2/NodeAlleyToPrison"]
+visible = false
+offset_left = 713.432
+offset_top = 422.734
+offset_right = 824.432
+offset_bottom = 491.734
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="NodeAlleyToRoot/TransitionAreaAleyRoot" to="NodeAlleyToRoot/TransitionAreaAleyRoot" method="_on_body_entered"]
+[connection signal="body_entered" from="Node2AlleyToJunk/TransitionAreaAleyToJunk" to="Node2AlleyToJunk/TransitionAreaAleyToJunk" method="_on_body_entered"]
+[connection signal="body_entered" from="Sprite2D2/NodeAlleyToPrison/TransitionAreaAleyRoot" to="Sprite2D2/NodeAlleyToPrison/TransitionAreaAleyRoot" method="_on_body_entered"]

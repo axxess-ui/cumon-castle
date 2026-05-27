@@ -1,0 +1,239 @@
+[gd_scene load_steps=16 format=3 uid="uid://dbawsx2lphsh5"]
+
+[ext_resource type="Texture2D" uid="uid://clbqixiteewu6" path="res://assets/bg/library.png" id="1_7v8k8"]
+[ext_resource type="Script" uid="uid://cb3q500ts6hgi" path="res://scenes/library.gd" id="1_cspqs"]
+[ext_resource type="Script" uid="uid://brfofj3maqtf4" path="res://scenes/transition_area_aley_root.gd" id="2_cspqs"]
+[ext_resource type="Script" uid="uid://wc2i6vkvsxt0" path="res://scenes/guardchat.gd" id="4_cupxr"]
+[ext_resource type="Texture2D" uid="uid://dws8yj1rmgx1t" path="res://assets/characters/guard/guardfirst.PNG" id="4_q2qcu"]
+[ext_resource type="Texture2D" uid="uid://c3cfulhyrgxd3" path="res://assets/characters/guard/guardafter.PNG" id="6_24kl2"]
+[ext_resource type="Texture2D" uid="uid://ky40hffpqofo" path="res://assets/bg/ui/warning.png" id="7_mxqp8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q2qcu"]
+size = Vector2(209.569, 31.5)
+
+[sub_resource type="Animation" id="Animation_mxqp8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.298056, 0.321307)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_24kl2"]
+resource_name = "breathing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 1.03333, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.298056, 0.321307), Vector2(0.298056, 0.321307), Vector2(0.298056, 0.321307)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 1.03333, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(16, 3), Vector2(16, 3), Vector2(16, 3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mxqp8"]
+_data = {
+&"RESET": SubResource("Animation_mxqp8"),
+&"breathing": SubResource("Animation_24kl2")
+}
+
+[sub_resource type="Animation" id="Animation_e6m40"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.244072, 0.321307)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-5.39844, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cjn25"]
+resource_name = "breathingafter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.244072, 0.321307), Vector2(0.244072, 0.321307), Vector2(0.244072, 0.321307)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-5.39844, 0), Vector2(-5.39844, 0), Vector2(-5.39844, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e6m40"]
+_data = {
+&"RESET": SubResource("Animation_e6m40"),
+&"breathingafter": SubResource("Animation_cjn25")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cupxr"]
+
+[node name="Library" type="Node2D"]
+script = ExtResource("1_cspqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(799, 323)
+scale = Vector2(1.37927, 0.978905)
+texture = ExtResource("1_7v8k8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
+position = Vector2(-451.687, -333.025)
+scale = Vector2(0.811358, 0.784967)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D"]
+position = Vector2(481.974, -295.495)
+scale = Vector2(2.44876, 1.94539)
+polygon = PackedVector2Array(-229.47, 620.665, -225.798, 606.946, 17.7458, 602.106, 301.982, 606.946, 295.557, 553.676, 249.663, 466.509, 221.733, 456.273, 157.873, 467.645, 145.466, 534.541, -19.1106, 526.514, -113.624, 476.341, -237.731, 521.392, -295, 143, -267, 89, -180, -17, -42, -19, 358, -11, 579, 220, 541, 556, 351, 640, -299, 642, -297, 464, -309, 169)
+
+[node name="StartPositionFromStreet" type="Marker2D" parent="."]
+position = Vector2(676, 410)
+
+[node name="StartPositionFromJunk" type="Marker2D" parent="."]
+position = Vector2(892, 400)
+scale = Vector2(1.01531, 1)
+
+[node name="NodeAlleyToRoot" type="Node2D" parent="."]
+position = Vector2(55, 227)
+scale = Vector2(1.07995, 1)
+script = ExtResource("2_cspqs")
+
+[node name="TransitionAreaAleyRoot" type="Area2D" parent="NodeAlleyToRoot"]
+position = Vector2(193.527, 405)
+scale = Vector2(4.80035, 0.790771)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NodeAlleyToRoot/TransitionAreaAleyRoot"]
+position = Vector2(71.9782, 17.117)
+shape = SubResource("RectangleShape2D_q2qcu")
+
+[node name="Label" type="Label" parent="NodeAlleyToRoot"]
+offset_left = 653.734
+offset_top = 366.0
+offset_right = 764.734
+offset_bottom = 435.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(1253, 330)
+script = ExtResource("4_cupxr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+visible = false
+position = Vector2(16, 3)
+scale = Vector2(0.298056, 0.321307)
+texture = ExtResource("4_q2qcu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D/Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_mxqp8")
+}
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D"]
+visible = false
+position = Vector2(-5.39844, 0)
+scale = Vector2(0.244072, 0.321307)
+texture = ExtResource("6_24kl2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D/Sprite2D2"]
+libraries = {
+&"": SubResource("AnimationLibrary_e6m40")
+}
+
+[node name="Area2D" type="Area2D" parent="Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D"]
+position = Vector2(-2, 0)
+scale = Vector2(-9.12106, 26.6521)
+shape = SubResource("RectangleShape2D_cupxr")
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Node2D"]
+offset_left = -104.0
+offset_top = -438.0
+offset_right = 96.0
+offset_bottom = -238.0
+texture = ExtResource("7_mxqp8")
+patch_margin_left = 200
+patch_margin_top = 200
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D/NinePatchRect"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="body_entered" from="NodeAlleyToRoot/TransitionAreaAleyRoot" to="NodeAlleyToRoot/TransitionAreaAleyRoot" method="_on_body_entered"]

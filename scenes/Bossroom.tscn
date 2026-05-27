@@ -1,0 +1,271 @@
+[gd_scene load_steps=17 format=3 uid="uid://d3clqglo8a1nm"]
+
+[ext_resource type="Texture2D" uid="uid://bujp1lgecm54k" path="res://assets/bg/bossroom.png" id="1_d57vw"]
+[ext_resource type="Script" uid="uid://cyq8ne2i7pn6t" path="res://scenes/bossroom.gd" id="1_k4s27"]
+[ext_resource type="Script" uid="uid://cikwij18m56s5" path="res://scenes/transition_area_aley_to_junk.gd" id="3_a5wbg"]
+[ext_resource type="Script" uid="uid://djobgxd6xscsu" path="res://scenes/node_bossroomtolibrary.gd" id="3_pvbqe"]
+[ext_resource type="Texture2D" uid="uid://6ue22ydvkmmh" path="res://assets/characters/dragon/dragonbefore.PNG" id="5_a5wbg"]
+[ext_resource type="Script" uid="uid://o3q0vg4grye2" path="res://scenes/dragonchat.gd" id="5_ibijg"]
+[ext_resource type="Texture2D" uid="uid://c6ihbsjv1gunq" path="res://assets/characters/dragon/dragonafter.PNG" id="6_pvbqe"]
+[ext_resource type="Texture2D" uid="uid://ky40hffpqofo" path="res://assets/bg/ui/warning.png" id="8_sorb4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibijg"]
+size = Vector2(209.569, 31.5)
+
+[sub_resource type="Animation" id="Animation_sorb4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.244072, 0.321307)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-5.39838, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pvbqe"]
+resource_name = "breathing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 1.03333, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.244072, 0.321307), Vector2(0.244072, 0.321307), Vector2(0.244072, 0.321307)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 1.03333, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-5.39838, 0), Vector2(-5.39838, 0), Vector2(-5.39838, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s6vdh"]
+_data = {
+&"RESET": SubResource("Animation_sorb4"),
+&"breathing": SubResource("Animation_pvbqe")
+}
+
+[sub_resource type="Animation" id="Animation_wvmjo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.244072, 0.321307)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-5.39838, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_iwei4"]
+resource_name = "afterbreathing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.244072, 0.321307), Vector2(0.244072, 0.321307), Vector2(0.244072, 0.321307)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-5.39838, 0), Vector2(-5.39838, 0), Vector2(-5.39838, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kob13"]
+_data = {
+&"RESET": SubResource("Animation_wvmjo"),
+&"breathingafter": SubResource("Animation_iwei4")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvbqe"]
+
+[node name="Bossroom" type="Node2D"]
+script = ExtResource("1_k4s27")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(801, 334)
+scale = Vector2(1.13153, 0.800369)
+texture = ExtResource("1_d57vw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
+position = Vector2(-577.5, -253.622)
+scale = Vector2(1, 0.792569)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D"]
+position = Vector2(481.974, -295.495)
+scale = Vector2(2.44876, 1.94539)
+polygon = PackedVector2Array(-229.47, 620.665, -225.798, 606.946, 13.7683, 581.118, 301.982, 606.946, 295.557, 553.676, 249.663, 466.509, 200.333, 479.264, 126.348, 471.161, -237.731, 521.392, -295, 143, -267, 89, -180, -17, -42, -19, 358, -11, 579, 220, 541, 556, 351, 640, -299, 642, -297, 464, -309, 169)
+
+[node name="StartPositionFromStreet" type="Marker2D" parent="."]
+position = Vector2(676, 410)
+
+[node name="StartPositionFromJunk" type="Marker2D" parent="."]
+position = Vector2(892, 400)
+scale = Vector2(1.01531, 1)
+
+[node name="NodeAlleyToRoot" type="Node2D" parent="."]
+position = Vector2(1010, 571)
+script = ExtResource("3_pvbqe")
+
+[node name="TransitionAreaAleyRoot" type="Area2D" parent="NodeAlleyToRoot"]
+position = Vector2(-38, -18)
+scale = Vector2(0.541831, 0.817901)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NodeAlleyToRoot/TransitionAreaAleyRoot"]
+position = Vector2(94.1253, 31.7887)
+shape = SubResource("RectangleShape2D_ibijg")
+
+[node name="Label" type="Label" parent="NodeAlleyToRoot"]
+visible = false
+offset_left = 571.0
+offset_top = 456.0
+offset_right = 682.0
+offset_bottom = 525.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2AlleyToJunk" type="Node2D" parent="."]
+position = Vector2(233, 659)
+script = ExtResource("3_a5wbg")
+
+[node name="TransitionAreaAleyToJunk" type="Area2D" parent="Node2AlleyToJunk"]
+position = Vector2(12.0001, 1.00006)
+scale = Vector2(1.27631, 1.65927)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2AlleyToJunk/TransitionAreaAleyToJunk"]
+position = Vector2(16.6593, -2)
+shape = SubResource("RectangleShape2D_ibijg")
+
+[node name="Label" type="Label" parent="Node2AlleyToJunk"]
+visible = false
+offset_left = 1331.0
+offset_top = 575.0
+offset_right = 1442.0
+offset_bottom = 644.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.419608, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50
+text = "[E] Ir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2D" type="Node2D" parent="."]
+z_index = -1
+position = Vector2(855, 465)
+scale = Vector2(0.740966, 0.640001)
+script = ExtResource("5_ibijg")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D"]
+position = Vector2(-5.39838, 0)
+scale = Vector2(0.244072, 0.321307)
+texture = ExtResource("6_pvbqe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D/Sprite2D2"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_s6vdh")
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+position = Vector2(-5.39838, 0)
+scale = Vector2(0.244072, 0.321307)
+texture = ExtResource("5_a5wbg")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Node2D/Sprite2D"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_kob13")
+}
+
+[node name="Area2D" type="Area2D" parent="Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D"]
+scale = Vector2(12.3013, 23.1789)
+shape = SubResource("RectangleShape2D_pvbqe")
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Node2D"]
+offset_left = -102.569
+offset_top = -445.312
+offset_right = 112.431
+offset_bottom = -290.312
+texture = ExtResource("8_sorb4")
+patch_margin_left = 215
+patch_margin_top = 155
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D/NinePatchRect"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="body_entered" from="NodeAlleyToRoot/TransitionAreaAleyRoot" to="NodeAlleyToRoot/TransitionAreaAleyRoot" method="_on_body_entered"]
+[connection signal="body_entered" from="Node2AlleyToJunk/TransitionAreaAleyToJunk" to="Node2AlleyToJunk/TransitionAreaAleyToJunk" method="_on_body_entered"]

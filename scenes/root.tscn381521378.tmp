@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://chpox8beays88"]
+
+[ext_resource type="Script" uid="uid://x4etegf26doi" path="res://scripts/transitions/transition_arearoottoaisle.gd" id="2_twpsu"]
+[ext_resource type="Texture2D" uid="uid://bgnnwx8ia3sax" path="res://assets/characters/npcClient/client.png" id="3_lrqlo"]
+[ext_resource type="Texture2D" uid="uid://ctm7m0t4ohee6" path="res://assets/bg/out.png" id="8_5sfjl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sfjl"]
+size = Vector2(176.25, 31.5)
+
+[node name="Root" type="Node2D"]
+position = Vector2(53, -184)
+scale = Vector2(0.936523, 1.40513)
+
+[node name="Background out" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(574, 323)
+scale = Vector2(1.435, 1.075)
+texture = ExtResource("8_5sfjl")
+
+[node name="TransitionAreaAley" type="Area2D" parent="."]
+position = Vector2(951, 470)
+script = ExtResource("2_twpsu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionAreaAley"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_5sfjl")
+
+[node name="TransitionAreaDoor" type="Area2D" parent="."]
+position = Vector2(951, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionAreaDoor"]
+position = Vector2(-316, -21)
+shape = SubResource("RectangleShape2D_5sfjl")
+
+[node name="Client" type="Sprite2D" parent="."]
+position = Vector2(1066.71, 365.091)
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("3_lrqlo")
+
+[connection signal="body_entered" from="TransitionAreaAley" to="TransitionAreaAley" method="_on_body_entered"]
+[connection signal="body_entered" from="TransitionAreaDoor" to="TransitionAreaDoor" method="_on_body_entered"]
